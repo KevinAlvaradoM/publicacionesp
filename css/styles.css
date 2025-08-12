@@ -1,0 +1,10 @@
+body {
+    background-color: #f8f9fa;
+}
+#output {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 400px;
+    overflow-y: auto;
+    font-family: 'Courier New', Courier, monospace;
+}

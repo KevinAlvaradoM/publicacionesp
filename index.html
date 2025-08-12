@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extractor de Metadatos de Imágenes</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- exif-js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+</head>
+<body class="container mt-5">
+    <h1 class="mb-4">Extractor de Metadatos de Imágenes</h1>
+    
+    <!-- Input para seleccionar la imagen -->
+    <div class="mb-3">
+        <label for="image-input" class="form-label">Selecciona una imagen:</label>
+        <input type="file" class="form-control" id="image-input" accept="image/*">
+    </div>
+    
+    <!-- Inputs para metadatos específicos -->
+    <div class="mb-3">
+        <label for="date-input" class="form-label">Fecha y Hora:</label>
+        <input type="text" class="form-control" id="date-input" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="device-make" class="form-label">Marca del Dispositivo:</label>
+        <input type="text" class="form-control" id="device-make" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="device-model" class="form-label">Modelo del Dispositivo:</label>
+        <input type="text" class="form-control" id="device-model" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="gps-lat" class="form-label">Latitud GPS:</label>
+        <input type="text" class="form-control" id="gps-lat" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="gps-lon" class="form-label">Longitud GPS:</label>
+        <input type="text" class="form-control" id="gps-lon" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="x-resolution" class="form-label">Resolución X:</label>
+        <input type="text" class="form-control" id="x-resolution" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="y-resolution" class="form-label">Resolución Y:</label>
+        <input type="text" class="form-control" id="y-resolution" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="exposure-time" class="form-label">Tiempo de Exposición:</label>
+        <input type="text" class="form-control" id="exposure-time" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="f-number" class="form-label">Apertura (F-Number):</label>
+        <input type="text" class="form-control" id="f-number" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="iso" class="form-label">ISO:</label>
+        <input type="text" class="form-control" id="iso" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="flash" class="form-label">Flash:</label>
+        <input type="text" class="form-control" id="flash" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="orientation" class="form-label">Orientación:</label>
+        <input type="text" class="form-control" id="orientation" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="software" class="form-label">Software:</label>
+        <input type="text" class="form-control" id="software" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="file-size" class="form-label">Tamaño de Archivo:</label>
+        <input type="text" class="form-control" id="file-size" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="white-balance" class="form-label">Balance de Blancos:</label>
+        <input type="text" class="form-control" id="white-balance" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="exposure-program" class="form-label">Modo de Captura:</label>
+        <input type="text" class="form-control" id="exposure-program" readonly>
+    </div>
+    
+    <div class="mb-3">
+        <label for="lens-model" class="form-label">Lente:</label>
+        <input type="text" class="form-control" id="lens-model" readonly>
+    </div>
+    
+    <!-- Contenedor para otros metadatos -->
+    <div id="dynamic-metadata" class="mb-3"></div>
+    
+    <!-- Campos personalizados -->
+    <div class="mb-3">
+        <label for="custom-field1" class="form-label">Campo Personalizado 1:</label>
+        <input type="text" class="form-control" id="custom-field1">
+    </div>
+    
+    <div class="mb-3">
+        <label for="custom-field2" class="form-label">Campo Personalizado 2:</label>
+        <input type="text" class="form-control" id="custom-field2">
+    </div>
+    
+    <!-- Textarea para hashtags -->
+    <div class="mb-3">
+        <label for="hashtags" class="form-label">Hashtags (escribe palabras separadas por espacio):</label>
+        <textarea class="form-control" id="hashtags" rows="3" placeholder="Escribe aquí..."></textarea>
+    </div>
+    
+    <!-- Botón para generar -->
+    <button id="generate-btn" class="btn btn-primary w-100 mb-3">Generar Estructura 📄</button>
+    
+    <!-- Área para mostrar el output -->
+    <pre id="output" class="bg-light p-3 border rounded"></pre>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
